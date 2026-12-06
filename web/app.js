@@ -88,7 +88,7 @@ function applyLocale() {
     }
     const auc = state.card.development.out_of_fold_performance.auc;
     performanceNode.textContent = text("performance.summary", {
-      n: state.card.development.patients,
+      n: state.card.development.records ?? state.card.development.patients,
       events: state.card.development.events,
       auc: auc.estimate.toFixed(3),
       aucLow: auc.ci_low.toFixed(3),
