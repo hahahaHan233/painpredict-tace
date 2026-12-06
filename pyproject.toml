@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "painpredict-tace"
-version = "1.0.0"
+version = "1.1.0"
 description = "Preprocedural risk model for NRS >= 4 pain 24 hours after transarterial chemoembolization (TACE)"
 readme = "README.md"
 requires-python = ">=3.9"

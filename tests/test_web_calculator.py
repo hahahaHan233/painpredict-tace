@@ -41,6 +41,7 @@ def test_browser_equation_matches_python_and_joblib():
             {"Pre_PainScore": 0, "D-dimer": np.nan, "AFP": np.nan, "Albumin": np.nan},
             {"Pre_PainScore": 3, "D-dimer": 14, "AFP": 1.05, "Albumin": 55.35},
             {"Pre_PainScore": 1, "D-dimer": 0, "AFP": 0, "Albumin": 4.2},
+            {"Pre_PainScore": 1, "D-dimer": 500, "AFP": 25, "Albumin": 40},
         ]
     )
     cohorts = [

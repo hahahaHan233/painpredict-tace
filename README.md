@@ -70,8 +70,8 @@ patients = pd.DataFrame(
 )
 predict_risk(patients)
 #    predicted_risk  above_threshold
-# 0        0.066648            False
-# 1        0.358471             True
+# 0        0.067245            False
+# 1        0.356812             True
 ```
 
 `painpredict.model_card()` returns the coefficients, preprocessing settings and development summary as a dictionary. `painpredict.load_model()` returns the underlying scikit-learn pipeline.
@@ -108,40 +108,41 @@ Notes:
 
 - Measurements should be taken before the procedure.
 - A missing D-dimer, AFP or albumin value is replaced by the development-cohort median, and a missing-indicator term is added, exactly as during model development.
-- Each laboratory value is capped at the bounds learned during development (D-dimer ≤ 962 ng/mL, AFP ≤ 152.6 ng/mL, albumin 22.95–55.35 g/L). Values beyond a bound contribute the same as the bound.
+- Each laboratory value is capped at the bounds learned during development (D-dimer ≤ 962 ng/mL, AFP ≤ 152.6 ng/mL, albumin 22.65–55.45 g/L). Values beyond a bound contribute the same as the bound. One albumin entry of 337.3 g/L in the development file was a decimal-point error and is stored as 33.73 g/L. The remaining maximum is 48.9 g/L.
 - In the development cohort preprocedural NRS ranged from 0 to 3. Higher values are accepted, but the predicted risk is then an extrapolation and a warning is issued.
 - The D-dimer unit convention (FEU or DDU) was not specified in the source records. Check that your laboratory reports values on a comparable scale.
 
 ## Model performance
 
-The model was developed in **356 patients, 74 (20.8%) of whom had NRS ≥ 4 at 24 hours**. Performance was estimated with out-of-fold (OOF) predictions from repeated nested cross-validation: 5 repeats of stratified 5-fold outer validation with 4-fold inner tuning of the penalty. Capping, imputation, scaling and tuning were fitted only within training folds. The 95% confidence intervals come from 2,000 patient-level bootstrap resamples.
+The model was developed on **356 records, 74 (20.8%) with NRS ≥ 4 at 24 hours**. Performance was estimated with out-of-fold (OOF) predictions from repeated nested cross-validation: 5 repeats of stratified 5-fold outer validation with 4-fold inner tuning of the penalty. Capping, imputation, scaling and tuning were fitted only within training folds. The 95% confidence intervals come from 2,000 record-level bootstrap resamples. Version 1.1.0 refits the same specification after correcting one albumin entry from 337.3 g/L to 33.73 g/L.
 
 | Metric | Estimate (95% CI) |
 | --- | --- |
-| AUC | 0.800 (0.731–0.863) |
-| PR-AUC | 0.590 (0.476–0.715) |
+| AUC | 0.799 (0.730–0.862) |
+| PR-AUC | 0.588 (0.473–0.714) |
 | Brier score | 0.120 (0.098–0.145) |
-| Calibration intercept | 0.01 (−0.41 to 0.45) |
-| Calibration slope | 1.01 (0.76–1.33) |
-| Sensitivity at risk ≥ 0.20 | 73.0% (62.5–82.9) |
-| Specificity at risk ≥ 0.20 | 77.3% (72.5–82.3) |
-| PPV at risk ≥ 0.20 | 45.8% (36.8–54.7) |
-| NPV at risk ≥ 0.20 | 91.6% (87.7–95.0) |
+| Calibration intercept | 0.008 (−0.404 to 0.452) |
+| Calibration slope | 1.013 (0.755–1.329) |
+| Sensitivity at risk ≥ 0.20 | 71.6% (60.7–81.5) |
+| Specificity at risk ≥ 0.20 | 77.7% (73.0–82.6) |
+| PPV at risk ≥ 0.20 | 45.7% (36.4–54.6) |
+| NPV at risk ≥ 0.20 | 91.3% (87.3–94.8) |
 
 Comparison with other models:
 
-- **Preprocedural pain alone.** Against a model using preprocedural NRS only (AUC 0.656), the four-variable model improved the paired AUC by **+0.144 (0.055 to 0.239)** and reduced the Brier score by **0.0124 (0.0014 to 0.0241)**.
-- **Six-variable model.** Adding age and Child-Pugh grade did not improve performance: the four-variable model's paired ΔAUC against the six-variable model was +0.0002 (95% CI −0.013 to 0.013). The four-variable model was chosen because it met prespecified criteria for non-inferior discrimination, probability error, calibration and net benefit with the fewest predictors.
+- **Preprocedural pain alone.** Against a model using preprocedural NRS only (AUC 0.656), the four-variable model improved the paired AUC by **+0.143 (0.054 to 0.238)** and reduced the Brier score by **0.0123 (0.0014 to 0.0238)**. At the 0.20 threshold, the net-benefit difference versus the pain-only L1 model was **0.0225 (95% CI −0.0028 to 0.0485)**. That interval includes zero. Among the reported thresholds from 0.05 to 0.40, the intervals excluded zero only at 0.15 and 0.30. A positive decision-curve point estimate is not demonstrated clinical benefit. The eight thresholds are in [`results/net_benefit_vs_pain_only.csv`](results/net_benefit_vs_pain_only.csv).
+- **Six-variable model.** Adding age and Child-Pugh grade did not improve performance: the four-variable model's paired ΔAUC against the six-variable model was −0.0001 (95% CI −0.014 to 0.012). The four-variable model was chosen because it met the lock criteria for discrimination, probability error, calibration and net benefit with the fewest predictors. Those criteria were applied when the model was locked. They were not a protocol written before the cohort was analysed.
 - **Other approaches.** Penalized logistic, random-forest and gradient-boosting models using all 24 eligible candidate variables did not outperform the four-variable model.
+- **Selection inside the validation.** The four predictors were chosen on this cohort, so the fixed-model AUC can be optimistic. Repeating the screen inside each outer training fold, after the albumin correction, gave an AUC of 0.782 (0.708–0.847). The fixed model was higher by 0.017 (0.007–0.029). That difference covers the screening step only. The procedure is in `painpredict.selection`. Cohort-level summaries, with no row-level predictions, are in [`results/selection_inclusive_performance.csv`](results/selection_inclusive_performance.csv).
 
 The full tables are in [`results/`](results).
 
 | Predictor | Odds ratio per SD (95% CI) |
 | --- | --- |
-| Preprocedural NRS | 2.00 (1.64–2.56) |
-| D-dimer | 1.51 (1.22–1.89) |
-| Alpha-fetoprotein | 1.34 (1.05–1.67) |
-| Albumin | 0.73 (0.56–0.91) |
+| Preprocedural NRS | 2.00 (1.64–2.57) |
+| D-dimer | 1.50 (1.21–1.88) |
+| Alpha-fetoprotein | 1.35 (1.05–1.68) |
+| Albumin | 0.74 (0.56–0.94) |
 
 These are predictive associations within the model, not causal effects.
 
@@ -150,16 +151,16 @@ These are predictive associations within the model, not causal effects.
 For a patient with all four values recorded, the predicted risk is
 
 ```
-linear predictor = -0.25298
-                   + 1.29066  x preprocedural NRS
-                   + 0.0016481 x min(D-dimer, 962)
-                   + 0.0050128 x min(AFP, 152.5725)
-                   - 0.0590837 x clip(Albumin, 22.95, 55.35)
+linear predictor = -0.33341349551364075
+                   + 1.2952658153313041  x preprocedural NRS
+                   + 0.001626703861688626 x clip(D-dimer, -374, 962)
+                   + 0.005088917031549282 x clip(AFP, -86.6875, 152.5725)
+                   - 0.05698572133726265 x clip(Albumin, 22.65, 55.45)
 
 risk = 1 / (1 + exp(-linear predictor))
 ```
 
-When a laboratory value is missing, substitute the median (D-dimer 226 ng/mL, AFP 5.23 ng/mL, albumin 40.0 g/L) and add its missing-indicator coefficient (D-dimer −1.34795, AFP −0.07461, albumin −2.08777). `painpredict.formula_risk()` implements this calculation, and the tests check that it matches the fitted pipeline. Full-precision terms are in [`results/raw_scale_equation.csv`](results/raw_scale_equation.csv) and in `model_card.json`.
+When a laboratory value is missing, substitute the median (D-dimer 226 ng/mL, AFP 5.23 ng/mL, albumin 39.9 g/L) and add its missing-indicator coefficient (D-dimer −1.3509664129479282, AFP −0.06349390783881427, albumin −2.095190645362844). `painpredict.formula_risk()` implements this calculation, and the tests check that it matches the fitted pipeline. The intercept, capping bounds, imputation values and missing-indicator coefficients are in [`results/raw_scale_equation.csv`](results/raw_scale_equation.csv) and in `model_card.json`.
 
 ![Nomogram](figures/png/figure6_nomogram.png)
 
@@ -225,7 +226,7 @@ tests/                Python and browser-model tests (synthetic data only)
 
 - The model was developed in a single centre with 74 outcome events. Its performance in other populations, procedures or analgesic protocols is unknown.
 - It was validated only internally, by repeated nested cross-validation. No temporal or external validation has been performed.
-- It has not been evaluated in a prospective impact study. The 0.20 operating point is descriptive and is not a recommended treatment threshold.
+- It has not been evaluated in a prospective impact study. The 0.20 operating point is descriptive and is not a recommended treatment threshold. The net-benefit difference versus the pain-only model at this threshold has a confidence interval that includes zero.
 - The coefficients describe predictive associations, not causal mechanisms.
 - The highest preprocedural NRS in the development cohort was 3, and no patient reported NRS 8–10 at 24 hours.
 

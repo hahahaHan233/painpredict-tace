@@ -1,0 +1,101 @@
+rule,repeat,fold,n_train,n_validation,index_overlap,events_validation,n_boot_valid,l1_C,ridge_C,n_selected,selected_features,fallback_used,matches_core_four
+inclusive_primary,1,1,284,72,0,15,200,0.1389495494373137,0.0268269579527972,7,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.60,1,1,284,72,0,15,200,0.1389495494373137,0.0268269579527972,7,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,1,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; EmbolicAgent_Epirubicin,False,False
+inclusive_no_eligibility_exclusion,1,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,8,Pre_PainScore; Hypertension; D-dimer; Albumin; TotalBileAcid; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_primary,1,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.60,1,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,8,Pre_PainScore; Age; D-dimer; Albumin; TotalBileAcid; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,1,2,285,71,0,14,200,0.1389495494373137,100.0,4,Pre_PainScore; D-dimer; TotalBileAcid; AFP,False,False
+inclusive_no_eligibility_exclusion,1,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_primary,1,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,1,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; APTT; Albumin; AFP,False,False
+inclusive_threshold_0.80,1,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,1,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_primary,1,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_threshold_0.60,1,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; PIVKA_II,False,False
+inclusive_threshold_0.80,1,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; Albumin,False,False
+inclusive_no_eligibility_exclusion,1,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_primary,1,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,1,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.80,1,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,1,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_primary,2,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,2,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,2,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,2,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_primary,2,2,285,71,0,14,200,0.1389495494373137,0.0268269579527972,5,Pre_PainScore; D-dimer; APTT; AFP; PIVKA_II,False,False
+inclusive_threshold_0.60,2,2,285,71,0,14,200,0.1389495494373137,0.0268269579527972,8,Pre_PainScore; D-dimer; APTT; TotalProtein; Albumin; TotalBileAcid; AFP; PIVKA_II,False,False
+inclusive_threshold_0.80,2,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,2,2,285,71,0,14,200,0.1389495494373137,0.0268269579527972,5,Pre_PainScore; D-dimer; APTT; AFP; PIVKA_II,False,False
+inclusive_primary,2,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,2,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP,False,False
+inclusive_threshold_0.80,2,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,2,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; Albumin; AFP,False,False
+inclusive_primary,2,4,285,71,0,15,200,0.1389495494373137,0.7196856730011522,5,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_threshold_0.60,2,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,7,Pre_PainScore; D-dimer; ThrombinTime; Albumin; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,2,4,285,71,0,15,200,0.1389495494373137,0.7196856730011522,2,Pre_PainScore; D-dimer,False,False
+inclusive_no_eligibility_exclusion,2,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; Hypertension; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_primary,2,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,2,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.80,2,5,285,71,0,15,200,0.1389495494373137,100.0,3,Pre_PainScore; D-dimer; Albumin,False,False
+inclusive_no_eligibility_exclusion,2,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; Albumin; AFP,False,False
+inclusive_primary,3,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Age; D-dimer; Albumin; PIVKA_II,False,False
+inclusive_threshold_0.60,3,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,8,Pre_PainScore; Age; D-dimer; ThrombinTime; Albumin; TotalBileAcid; AFP; PIVKA_II,False,False
+inclusive_threshold_0.80,3,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Age; D-dimer; Albumin; PIVKA_II,False,False
+inclusive_no_eligibility_exclusion,3,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Age; D-dimer; Albumin; PIVKA_II,False,False
+inclusive_primary,3,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; TotalBileAcid; AFP,False,False
+inclusive_threshold_0.60,3,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP,False,False
+inclusive_threshold_0.80,3,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,3,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; TotalBileAcid; AFP,False,False
+inclusive_primary,3,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; APTT; Albumin; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.60,3,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; APTT; Albumin; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,3,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,3,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,7,Pre_PainScore; Hypertension; D-dimer; APTT; Albumin; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_primary,3,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,3,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,3,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,3,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; Albumin; AFP,False,False
+inclusive_primary,3,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,3,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,3,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,2,Pre_PainScore; D-dimer,False,False
+inclusive_no_eligibility_exclusion,3,5,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; Albumin; AFP,False,False
+inclusive_primary,4,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.60,4,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,4,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; AFP; PIVKA_II,False,False
+inclusive_no_eligibility_exclusion,4,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; Hypertension; D-dimer; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_primary,4,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_threshold_0.60,4,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_threshold_0.80,4,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,4,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; Hypertension; D-dimer; Albumin; AFP; PIVKA_II,False,False
+inclusive_primary,4,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.60,4,3,285,71,0,15,200,0.1389495494373137,0.0268269579527972,6,Pre_PainScore; D-dimer; Albumin; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,4,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,2,Pre_PainScore; D-dimer,False,False
+inclusive_no_eligibility_exclusion,4,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_primary,4,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; TotalBileAcid; AFP,False,False
+inclusive_threshold_0.60,4,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,4,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,4,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; TotalBileAcid; AFP,False,False
+inclusive_primary,4,5,285,71,0,15,200,0.1389495494373137,100.0,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,4,5,285,71,0,15,200,0.1389495494373137,100.0,6,Pre_PainScore; D-dimer; APTT; Albumin; TotalBileAcid; AFP,False,False
+inclusive_threshold_0.80,4,5,285,71,0,15,200,0.1389495494373137,100.0,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,4,5,285,71,0,15,200,0.1389495494373137,100.0,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_primary,5,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP,False,False
+inclusive_threshold_0.60,5,1,284,72,0,15,200,0.1389495494373137,0.0268269579527972,10,Pre_PainScore; D-dimer; ThrombinTime; INR; APTT; Albumin; TotalBileAcid; AFP; PIVKA_II; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,5,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,5,1,284,72,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP,False,False
+inclusive_primary,5,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; AFP; PIVKA_II,False,False
+inclusive_threshold_0.60,5,2,285,71,0,14,200,0.1389495494373137,0.0268269579527972,6,Pre_PainScore; D-dimer; Albumin; TotalBileAcid; AFP; PIVKA_II,False,False
+inclusive_threshold_0.80,5,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,3,Pre_PainScore; D-dimer; AFP,False,False
+inclusive_no_eligibility_exclusion,5,2,285,71,0,14,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; AFP; PIVKA_II,False,False
+inclusive_primary,5,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_threshold_0.60,5,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; D-dimer; APTT; Albumin; AFP,False,False
+inclusive_threshold_0.80,5,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_no_eligibility_exclusion,5,3,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; AFP,False,True
+inclusive_primary,5,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,4,Pre_PainScore; D-dimer; Albumin; PIVKA_II,False,False
+inclusive_threshold_0.60,5,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,6,Pre_PainScore; D-dimer; INR; Albumin; AFP; PIVKA_II,False,False
+inclusive_threshold_0.80,5,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,2,Pre_PainScore; D-dimer,False,False
+inclusive_no_eligibility_exclusion,5,4,285,71,0,15,200,0.1389495494373137,0.1389495494373137,5,Pre_PainScore; Hypertension; D-dimer; Albumin; PIVKA_II,False,False
+inclusive_primary,5,5,285,71,0,15,200,0.1389495494373137,100.0,5,Pre_PainScore; D-dimer; Albumin; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.60,5,5,285,71,0,15,200,0.1389495494373137,100.0,5,Pre_PainScore; D-dimer; Albumin; AFP; EmbolicAgent_Epirubicin,False,False
+inclusive_threshold_0.80,5,5,285,71,0,15,200,0.1389495494373137,100.0,3,Pre_PainScore; D-dimer; Albumin,False,False
+inclusive_no_eligibility_exclusion,5,5,285,71,0,15,200,0.1389495494373137,100.0,5,Pre_PainScore; D-dimer; Albumin; AFP; EmbolicAgent_Epirubicin,False,False

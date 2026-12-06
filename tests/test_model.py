@@ -30,6 +30,13 @@ def test_predictions_are_probabilities(examples):
     assert (result.above_threshold == (result.predicted_risk >= 0.20)).all()
 
 
+def test_worked_example_matches_the_delivery_equation():
+    frame = pd.DataFrame({"Pre_PainScore": [1], "D-dimer": [500.0], "AFP": [25.0], "Albumin": [40.0]})
+    expected = 0.40685025916282713
+    assert formula_risk(frame).iloc[0] == pytest.approx(expected, abs=1e-15)
+    assert predict_risk(frame).predicted_risk.iloc[0] == pytest.approx(expected, abs=1e-9)
+
+
 def test_published_equation_reproduces_pipeline(examples):
     synthetic = pd.read_csv(ROOT / "examples" / "synthetic_cohort.csv")
     for frame in (examples, synthetic):

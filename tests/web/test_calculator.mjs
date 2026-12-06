@@ -63,14 +63,21 @@ test("values outside the capping bounds use the published bounds", () => {
   const high = assess(card, { Pre_PainScore: "1", "D-dimer": "50000", AFP: "2000000", Albumin: "70" });
   assert.equal(high.terms.find((row) => row.variable === "D-dimer").used, 962);
   assert.equal(high.terms.find((row) => row.variable === "AFP").used, 152.5725);
-  assert.equal(high.terms.find((row) => row.variable === "Albumin").used, 55.35000000000001);
+  assert.equal(high.terms.find((row) => row.variable === "Albumin").used, 55.45000000000001);
   assert.ok(codes(high, "D-dimer").includes("extreme_magnitude"));
   assert.ok(codes(high, "AFP").includes("extreme_magnitude"));
 
   const low = assess(card, { Pre_PainScore: "1", "D-dimer": "20", AFP: "2", Albumin: "20" });
-  assert.equal(low.terms.find((row) => row.variable === "Albumin").used, 22.95);
+  assert.equal(low.terms.find((row) => row.variable === "Albumin").used, 22.65);
   assert.ok(codes(low, "Albumin").includes("capped_low"));
   assert.ok(!codes(low, "Albumin").includes("suspected_g_per_dl"));
+});
+
+test("worked example matches the published delivery equation", () => {
+  const result = assess(card, { Pre_PainScore: "1", "D-dimer": "500", AFP: "25", Albumin: "40" });
+  assert.equal(result.ok, true);
+  assert.ok(Math.abs(result.risk - 0.40685025916282713) < 1e-12);
+  assert.equal(result.terms.every((row) => row.missing === false), true);
 });
 
 test("capping and the missing indicator follow the published equation", () => {
