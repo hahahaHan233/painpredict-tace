@@ -18,6 +18,7 @@ PainPredict-TACE estimates the probability that a patient will report a numeric 
 - [Input variables](#input-variables)
 - [Model performance](#model-performance)
 - [Equation and nomogram](#equation-and-nomogram)
+- [Reconstructing a prediction](#reconstructing-a-prediction)
 - [Figures](#figures)
 - [Validating the model specification on your own data](#validating-the-model-specification-on-your-own-data)
 - [Repository layout](#repository-layout)
@@ -107,8 +108,8 @@ Column names are case-sensitive.
 Notes:
 
 - Measurements should be taken before the procedure.
-- A missing D-dimer, AFP or albumin value is replaced by the development-cohort median, and a missing-indicator term is added, exactly as during model development.
-- Each laboratory value is capped at the bounds learned during development (D-dimer ≤ 962 ng/mL, AFP ≤ 152.6 ng/mL, albumin 22.65–55.45 g/L). Values beyond a bound contribute the same as the bound. One albumin entry of 337.3 g/L in the development file was a decimal-point error and is stored as 33.73 g/L. The remaining maximum is 48.9 g/L.
+- A missing D-dimer, AFP or albumin value is replaced by the development-cohort median, and a missing-indicator term is added, exactly as during model development. A recorded zero is kept as zero.
+- Each laboratory value is capped at the bounds learned during development. The full caps, medians, intercept and coefficients are in [Reconstructing a prediction](#reconstructing-a-prediction). One albumin entry of 337.3 g/L in the development file was a decimal-point error and is stored as 33.73 g/L. The remaining maximum is 48.9 g/L.
 - In the development cohort preprocedural NRS ranged from 0 to 3. Higher values are accepted, but the predicted risk is then an extrapolation and a warning is issued.
 - The D-dimer unit convention (FEU or DDU) was not specified in the source records. Check that your laboratory reports values on a comparable scale.
 
@@ -148,19 +149,74 @@ These are predictive associations within the model, not causal effects.
 
 ## Equation and nomogram
 
-For a patient with all four values recorded, the predicted risk is
+The delivered probability of NRS ≥ 4 at 24 hours is
+
+```
+probability = 1 / (1 + exp(-linear predictor))
+```
+
+`painpredict.formula_risk()` implements the calculation below, and the tests check that it matches the fitted pipeline and the browser calculator. The same numbers are in [`results/raw_scale_equation.csv`](results/raw_scale_equation.csv) and in [`model_card.json`](src/painpredict/assets/model_card.json).
+
+## Reconstructing a prediction
+
+These parameters are sufficient to reconstruct a delivered prediction without any other table. Coefficients are on the raw predictor scale. Standardization is already incorporated and must not be applied again.
+
+**Intercept:** −0.33341349551364075.
+
+| Predictor | Unit | Lower cap | Upper cap | Value used when missing | Raw-scale coefficient | Missing-indicator coefficient |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Preprocedural NRS | score | none | none | see note | 1.2952658153313041 | none |
+| D-dimer | ng/mL | −374 | 962 | 226 | 0.001626703861688626 | −1.3509664129479282 |
+| AFP | ng/mL | −86.6875 | 152.5725 | 5.23 | 0.005088917031549282 | −0.06349390783881427 |
+| Albumin | g/L | 22.65 | 55.45000000000001 | 39.9 | −0.05698572133726265 | −2.095190645362844 |
+
+Let `N*`, `D*`, `A*` and `L*` be the values used for preprocedural NRS, D-dimer, AFP and albumin. Let `I_D`, `I_A` and `I_L` be 1 when that laboratory value was missing and 0 otherwise.
 
 ```
 linear predictor = -0.33341349551364075
-                   + 1.2952658153313041  x preprocedural NRS
-                   + 0.001626703861688626 x clip(D-dimer, -374, 962)
-                   + 0.005088917031549282 x clip(AFP, -86.6875, 152.5725)
-                   - 0.05698572133726265 x clip(Albumin, 22.65, 55.45)
-
-risk = 1 / (1 + exp(-linear predictor))
+                   + 1.2952658153313041   x N*
+                   + 0.001626703861688626 x D*
+                   + 0.005088917031549282 x A*
+                   - 0.05698572133726265  x L*
+                   - 1.3509664129479282   x I_D
+                   - 0.06349390783881427  x I_A
+                   - 2.095190645362844    x I_L
 ```
 
-When a laboratory value is missing, substitute the median (D-dimer 226 ng/mL, AFP 5.23 ng/mL, albumin 39.9 g/L) and add its missing-indicator coefficient (D-dimer −1.3509664129479282, AFP −0.06349390783881427, albumin −2.095190645362844). `painpredict.formula_risk()` implements this calculation, and the tests check that it matches the fitted pipeline. The intercept, capping bounds, imputation values and missing-indicator coefficients are in [`results/raw_scale_equation.csv`](results/raw_scale_equation.csv) and in `model_card.json`.
+Apply the parameters in this order:
+
+1. Require an observed preprocedural NRS. The web calculator rejects a blank NRS. Every development record had an observed NRS from 0 to 3, so the fit has no NRS missing-indicator. The packaged pipeline would substitute 0 if NRS were missing; that substitution was not represented in development and must not be treated as a measured score of 0. NRS is not capped. Scores above 3 are extrapolations.
+2. For each laboratory value, keep a recorded number, including zero. Clip an observed value to its lower and upper caps. If the value is missing, use the median in the table and set its missing indicator to 1. Do not code a missing value as zero.
+3. Add the intercept, the four processed values times their raw-scale coefficients, and the three missing indicators times their coefficients.
+4. Convert the linear predictor with the logistic function above.
+
+The D-dimer and AFP lower caps are mathematical bounds of the fitted capper, not acceptable clinical ranges. The D-dimer FEU/DDU convention was not specified in the source records. The missing-indicator coefficients were estimated from 27 records with missing D-dimer, 21 with missing AFP and one with missing albumin. The albumin indicator is therefore unstable; a measured albumin value should be obtained whenever possible.
+
+This is the delivery equation. Out-of-fold performance used capping, imputation and indicators fitted inside each training fold, not these fixed delivery values.
+
+**Example 1: all four values observed.** Preprocedural NRS = 1, D-dimer = 500 ng/mL, AFP = 25 ng/mL, albumin = 40 g/L. No value is capped, and every missing indicator is 0.
+
+```
+linear predictor = -0.33341349551364075
+                   + 1.2952658153313041 x 1
+                   + 0.001626703861688626 x 500
+                   + 0.005088917031549282 x 25
+                   - 0.05698572133726265 x 40
+                 = -0.3770016770397975
+
+probability = 0.40685025916282713
+```
+
+**Example 2: missing D-dimer.** The other inputs stay the same. Use D-dimer = 226 ng/mL and `I_D = 1`; the other missing indicators stay 0.
+
+```
+linear predictor = -2.1736849480904095
+probability = 0.10213860466480877
+```
+
+Example 2 shows the arithmetic. It does not establish that a prediction is reliable when a measurement is missing.
+
+### Nomogram
 
 ![Nomogram](figures/png/figure6_nomogram.png)
 
